@@ -2,6 +2,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import animal.Lion;
+import animal.Penguin;
 import animal.Snake;
 import animal.Parrot;
 import staff.Veterinarian;
@@ -37,6 +38,20 @@ public class Main {
 
         new ZooReport().printSummary(careService.getAllAnimals());
 
+        // Добавим новое животное в зоопарк
+
+        System.out.println("\n" + "=".repeat(70));
+        System.out.println("ДЕМОНСТРАЦИЯ: добавим новое животное -- Пингвин");
+        System.out.println("=".repeat(70));
+
+        careService.admitAnimal(new Penguin("Шкипер"));
+
+        careService.performDailyCareForAll();
+
+        new ZooReport().printSummary(careService.getAllAnimals());
+
+
+
         // ДЕМОНСТРАЦИЯ РАСШИРЕНИЯ
         System.out.println("\n" + "=".repeat(70));
         System.out.println("ДЕМОНСТРАЦИЯ: добавление нового сотрудника -- Охранник");
@@ -50,7 +65,10 @@ public class Main {
         );
 
         AnimalCareService enhancedCareService = new AnimalCareService(enhancedCare);
+
         enhancedCareService.admitAnimal(new Lion("Муфаса"));
+
+        careService.performDailyCareForAll();
 
         new ZooReport().printSummary(enhancedCareService.getAllAnimals());
     }
