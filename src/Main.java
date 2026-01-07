@@ -68,7 +68,7 @@ public class Main {
 
         enhancedCareService.admitAnimal(new Lion("Муфаса"));
 
-        careService.performDailyCareForAll();
+        enhancedCareService.performDailyCareForAll();
 
         new ZooReport().printSummary(enhancedCareService.getAllAnimals());
     }
